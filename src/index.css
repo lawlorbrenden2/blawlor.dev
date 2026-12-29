@@ -1,1 +1,64 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-background: var(--page-bg);
+  --color-surface: var(--page-surface);
+  --color-foreground: var(--page-text);
+  --color-accent: var(--page-accent);
+  --color-muted: var(--page-muted);
+  --color-line: var(--page-line);
+}
+
+:root {
+  color-scheme: dark;
+  --page-bg: #0B0B0F;
+  --page-surface: #15151E;
+  --page-text: #F4F4F6;
+  --page-accent: #8B5CF6;
+  --page-muted: #A6A6B8;
+  --page-line: #30303E;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page-bg: #FAFAFA;
+  --page-surface: #FFFFFF;
+  --page-text: #111118;
+  --page-accent: #7C3AED;
+  --page-muted: #626275;
+  --page-line: #DEDEE7;
+}
+
+@layer base {
+  body { @apply m-0 min-w-80 bg-background font-sans text-foreground antialiased; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--page-accent); outline-offset: 5px; }
+  ::selection { background: var(--page-accent); color: #FFFFFF; }
+}
+
+@layer components {
+  .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted; }
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition-colors;
+  }
+  .button:hover { border-color: var(--page-accent); }
+  .button-primary { @apply border-accent bg-accent text-white; }
+  .button-primary:hover { background: color-mix(in srgb, var(--page-accent), black 12%); }
+  .text-link { @apply underline decoration-line underline-offset-4 transition-colors hover:text-accent; }
+  .section-title { @apply mb-4 text-xl font-bold tracking-tight; }
+  .prose-copy { @apply max-w-2xl text-base leading-8 text-muted; }
+  .copy-email { opacity: 0; pointer-events: none; }
+  .email-contact:hover .copy-email,
+  .email-contact:focus-within .copy-email { opacity: 1; pointer-events: auto; }
+}
+
+@media (hover: none) {
+  .copy-email { opacity: 1; pointer-events: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
