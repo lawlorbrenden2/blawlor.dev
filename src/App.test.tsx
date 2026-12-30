@@ -9,9 +9,65 @@ function renderRoute(path: string) {
 }
 
 describe('hub routes', () => {
+  it.each(['/', '/about', '/experiments/demo-counter', '/missing', '/experiments/missing'])('preserves accessible navigation on %s', (path) => {
+    const html = renderRoute(path)
+    const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]
+
+    expect(header).toBeDefined()
+    expect(header).toContain('<nav aria-label="Main navigation"')
+    expect(header).toContain('href="/about"')
+    expect(header?.match(/<a\b[^>]*href="\/about"[^>]*>/)?.[0]).toContain('font-hand')
+    expect(header).toContain('role="switch"')
+    expect(header).toContain('aria-label="Dark mode"')
+    expect(html).toContain('href="#main-content"')
+    expect(html).toContain('Skip to content')
+
+    if (path === '/about') {
+      expect(header).toContain('aria-current="page"')
+    } else {
+      expect(header).not.toContain('aria-current="page"')
+    }
+  })
+
+  it('keeps the homepage header transparent, in flow, and right-aligned without a brand link', () => {
+    const header = renderRoute('/').match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]
+    const headerTag = header?.match(/^<header\b[^>]*>/)?.[0]
+
+    expect(headerTag).toBe('<header>')
+    expect(header).toContain('justify-end')
+    expect(header).not.toContain('href="/"')
+    expect(header).not.toContain('blawlor')
+    expect(headerTag).not.toContain('sticky')
+    expect(headerTag).not.toContain('fixed')
+    expect(headerTag).not.toContain('absolute')
+    expect(headerTag).not.toContain('border-b')
+    expect(headerTag).not.toContain('bg-background')
+  })
+
+  it.each(['/about', '/experiments/demo-counter', '/missing', '/experiments/missing'])('retains the compact header and home link on %s', (path) => {
+    const header = renderRoute(path).match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]
+
+    expect(header).toContain('<header class="sticky top-0 z-20 border-b border-line bg-background">')
+    expect(header).toContain('justify-between')
+    expect(header).toContain('href="/"')
+    expect(header).toContain('blawlor<span class="text-accent">.</span>dev')
+  })
+
   it('renders the home page with registry-driven navigation', () => {
     const html = renderRoute('/')
-    expect(html).toContain('Ideas into code.')
+    const headings = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g)
+    expect(headings).toHaveLength(1)
+    expect(headings?.[0]).toContain('font-hand')
+    expect(headings?.[0]).toContain('text-center')
+    expect(headings?.[0]).toContain('whitespace-nowrap')
+    expect(headings?.[0]).toContain('blawlor<span class="text-accent">.</span>dev')
+    expect(html).not.toContain('Developer portfolio &amp; playground')
+    expect(html).not.toContain('Ideas into code.')
+    expect(html).not.toContain('Code into something')
+    expect(html).not.toContain('you can play with.')
+    expect(html).not.toContain('A small corner of the internet')
+    expect(html).not.toContain('A little about me')
+    expect(html).toContain('<h2 id="experiments-heading"')
     expect(html).toContain('href="/experiments/demo-counter"')
     expect(html).toContain('The humble counter')
     expect(html).toContain('role="switch"')

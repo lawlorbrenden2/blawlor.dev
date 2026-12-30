@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-hand: 'Caveat', cursive;
   --color-background: var(--page-bg);
   --color-surface: var(--page-surface);
   --color-foreground: var(--page-text);
