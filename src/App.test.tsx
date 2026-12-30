@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
+import { profile } from './content/profile'
 import App from './App'
 
 function renderRoute(path: string) {
@@ -22,7 +23,7 @@ describe('hub routes', () => {
     expect(html).toContain('A little about me.')
     expect(html).toContain('href="/resume.pdf"')
     expect(html).toContain('download="blawlor-resume-placeholder.pdf"')
-    expect(html).toContain('mailto:hello@example.com')
+    expect(html).toContain(`mailto:${profile.email}`)
     expect(html).toContain('Copy Email')
     expect(html).toContain('aria-current="page"')
     expect(html).not.toContain('Interactive counter')
