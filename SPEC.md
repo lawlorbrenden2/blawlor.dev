@@ -14,7 +14,7 @@ A personal developer portfolio and interactive web experiments hub hosted at `bl
   - Primary Text: `#F4F4F6`
   - Accent: `#8B5CF6`
 - **Color Palette (Light Mode - Default):**
-  - Background: `#FAFAFA`
+  - Background: `#F2F2F0`
   - Surface / Cards: `#FFFFFF`
   - Primary Text: `#111118`
   - Accent: `#7C3AED`

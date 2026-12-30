@@ -19,20 +19,28 @@
   --page-accent: #8B5CF6;
   --page-muted: #A6A6B8;
   --page-line: #30303E;
+  --page-grid-line: rgb(244 244 246 / 5%);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --page-bg: #FAFAFA;
+  --page-bg: #F2F2F0;
   --page-surface: #FFFFFF;
   --page-text: #111118;
   --page-accent: #7C3AED;
   --page-muted: #626275;
   --page-line: #DEDEE7;
+  --page-grid-line: rgb(17 17 24 / 5%);
 }
 
 @layer base {
-  body { @apply m-0 min-w-80 bg-background font-sans text-foreground antialiased; }
+  body {
+    @apply m-0 min-w-80 bg-background font-sans text-foreground antialiased;
+    background-image:
+      repeating-linear-gradient(to right, var(--page-grid-line) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(to bottom, var(--page-grid-line) 0 1px, transparent 1px 24px);
+    background-size: 24px 24px;
+  }
   button, a { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--page-accent); outline-offset: 5px; }
