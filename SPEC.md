@@ -7,13 +7,13 @@ A personal developer portfolio and interactive web experiments hub hosted at `bl
 - **20–30s (Recruiter View):** Persistent top nav to `/about` (bio, experience, GitHub/LinkedIn, one-click Resume PDF, other projects, and a contact link with a hover-to-reveal copy-email button), plus a collapsible "How I Built This" engineering drawer inside each experiment.
 
 ## 2. Visual Identity & UX Guardrails
-- **Vibe:** Sleek and minimalist UI with a dark/light mode toggle.
+- **Vibe:** Faint graph paper background and a curious, investigative feel.
 - **Color Palette (Dark Mode):**
   - Background: `#0B0B0F`
   - Surface / Cards: `#15151E`
   - Primary Text: `#F4F4F6`
   - Accent: `#8B5CF6`
-- **Color Palette (Light Mode):**
+- **Color Palette (Light Mode - Default):**
   - Background: `#FAFAFA`
   - Surface / Cards: `#FFFFFF`
   - Primary Text: `#111118`

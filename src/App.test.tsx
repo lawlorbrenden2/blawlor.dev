@@ -14,7 +14,7 @@ describe('hub routes', () => {
     expect(html).toContain('Ideas into code.')
     expect(html).toContain('href="/experiments/demo-counter"')
     expect(html).toContain('The humble counter')
-    expect(html).toContain('Switch to light mode')
+    expect(html).toContain('Switch to dark mode')
     expect(html).not.toContain('Interactive counter')
   })
 

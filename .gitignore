@@ -38,3 +38,6 @@ coverage/
 # Build & Bundle Analysis
 *.tsbuildinfo
 stats.html
+
+# Agentic Engineering
+PROMPT.md

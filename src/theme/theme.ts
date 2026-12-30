@@ -3,14 +3,14 @@ export type Theme = 'dark' | 'light'
 export const themeStorageKey = 'blawlor.theme'
 
 export function parseTheme(value: string | null): Theme {
-  return value === 'light' ? 'light' : 'dark'
+  return value === 'dark' ? 'dark' : 'light'
 }
 
 export function readTheme(storage: Pick<Storage, 'getItem'>): Theme {
   try {
     return parseTheme(storage.getItem(themeStorageKey))
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
