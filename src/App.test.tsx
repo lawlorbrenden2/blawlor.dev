@@ -33,7 +33,7 @@ describe('hub routes', () => {
     const header = renderRoute('/').match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0]
     const headerTag = header?.match(/^<header\b[^>]*>/)?.[0]
 
-    expect(headerTag).toBe('<header>')
+    expect(headerTag).toBe('<header class="pointer-events-none relative z-10">')
     expect(header).toContain('justify-end')
     expect(header).not.toContain('href="/"')
     expect(header).not.toContain('blawlor')
@@ -87,6 +87,24 @@ describe('hub routes', () => {
     expect(html).toContain('Copy Email')
     expect(html).toContain('aria-current="page"')
     expect(html).not.toContain('Interactive counter')
+  })
+
+  it('provides a drawing surface and accessible drawing tools only on the homepage', () => {
+    const html = renderRoute('/')
+    expect(html).toContain('<canvas')
+    expect(html).toContain('fixed inset-0 z-0 touch-none')
+    expect(html).toContain('aria-label="Drawing tools"')
+    expect(html).toContain('aria-label="Pencil" aria-pressed="true"')
+    expect(html).toContain('aria-label="Eraser" aria-pressed="false"')
+    expect(html).toContain('aria-label="Clear drawing"')
+    const cardLink = html.match(/<a\b[^>]*href="\/experiments\/demo-counter"[^>]*>/)?.[0]
+    expect(cardLink).toContain('pointer-events-auto')
+
+    for (const route of ['/about', '/experiments/demo-counter', '/missing']) {
+      const innerHtml = renderRoute(route)
+      expect(innerHtml).not.toContain('<canvas')
+      expect(innerHtml).not.toContain('aria-label="Drawing tools"')
+    }
   })
 
   it('resolves the experiment with a suspense fallback and engineering notes', () => {

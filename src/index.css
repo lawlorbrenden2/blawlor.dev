@@ -21,6 +21,7 @@
   --page-muted: #A6A6B8;
   --page-line: #30303E;
   --page-grid-line: rgb(244 244 246 / 5%);
+  --page-doodle: #A6A6B8;
 }
 
 :root[data-theme='light'] {
@@ -32,6 +33,7 @@
   --page-muted: #626275;
   --page-line: #DEDEE7;
   --page-grid-line: rgb(17 17 24 / 5%);
+  --page-doodle: #626275;
 }
 
 @layer base {

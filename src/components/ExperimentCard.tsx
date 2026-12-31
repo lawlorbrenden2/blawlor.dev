@@ -3,7 +3,7 @@ import type { ExperimentManifest } from '../experiments/types'
 
 export function ExperimentCard({ experiment, index }: { experiment: ExperimentManifest; index: number }) {
   return (
-    <Link to={`/experiments/${experiment.slug}`} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-8">
+    <Link to={`/experiments/${experiment.slug}`} className="pointer-events-auto group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-8">
       <div className="mb-12 flex items-center justify-between font-mono text-xs text-muted">
         <span>EXPERIMENT / {String(index + 1).padStart(2, '0')}</span>
         <span className="text-xl text-accent" aria-hidden="true">↗</span>
